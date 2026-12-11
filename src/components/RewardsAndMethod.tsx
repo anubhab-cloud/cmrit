@@ -1,5 +1,7 @@
 import { Sparkles, Trophy, Check } from 'lucide-react'
+import { motion } from 'motion/react'
 import { CertificateCardIllustration } from './Illustrations'
+import { Reveal, SpotlightCard } from './SmoothMotion'
 
 export function RewardsAndMethod() {
   const methodSteps = [
@@ -37,47 +39,50 @@ export function RewardsAndMethod() {
       {/* 8. XP & Top Performers Band (Soft Butter Yellow full-bleed band) */}
       <section className="bg-[var(--butter-yellow)] py-16 px-4 sm:px-6 border-y border-[#30251d]/12">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-7">
-          {/* Left: White Card */}
-          <div className="nb-card rounded-3xl bg-white p-7 sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#111] bg-[#ffc96d]">
-              <Sparkles className="h-6 w-6 text-[#111]" />
-            </div>
-            <p className="mt-5 text-[11px] font-black uppercase tracking-[0.16em] text-[#684d30]">
-              LEARN · PROGRESS · REDEEM
-            </p>
-            <h2 className="font-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#111]">
-              Earn XP as you learn. Redeem it for rewards.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#111]/70">
-              Make progress through lessons, practice and program activities. Your learning earns XP you can redeem for rewards.
-            </p>
-          </div>
+          <Reveal>
+            <SpotlightCard className="nb-card h-full rounded-3xl bg-white p-7 sm:p-9">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#111] bg-[#ffc96d]">
+                <Sparkles className="h-6 w-6 text-[#111]" />
+              </div>
+              <p className="mt-5 text-[11px] font-black uppercase tracking-[0.16em] text-[#684d30]">
+                LEARN · PROGRESS · REDEEM
+              </p>
+              <h2 className="font-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#111]">
+                Earn XP as you learn. Redeem it for rewards.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#111]/70">
+                Make progress through lessons, practice and program activities. Your learning earns XP you can redeem for rewards.
+              </p>
+            </SpotlightCard>
+          </Reveal>
 
-          {/* Right: Deep Navy Card (#1b1444) */}
-          <div className="nb-card relative overflow-hidden rounded-3xl bg-[#1b1444] p-7 sm:p-9 text-white">
-            {/* Subtle dashed circle top-right */}
-            <div className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full border-2 border-dashed border-white/15" />
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#ffc96d] bg-[#ffc96d] text-[#111]">
-              <Trophy className="h-6 w-6" />
-            </div>
-            <p className="mt-5 text-[11px] font-black uppercase tracking-[0.16em] text-[#ffc96d]">
-              A LITTLE EXTRA TO AIM FOR
-            </p>
-            <h2 className="font-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Finish among the top 3 performers. Win exciting rewards.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-white/75">
-              At the end of the SDE program, the top three performers will receive exciting rewards. Keep learning, contributing and building with your cohort.
-            </p>
-          </div>
+          <Reveal delay={0.08}>
+            <SpotlightCard
+              spotlightColor="rgba(255, 201, 109, 0.2)"
+              className="nb-card h-full rounded-3xl bg-[#1b1444] p-7 sm:p-9 text-white"
+            >
+              <div className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full border-2 border-dashed border-white/15" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#ffc96d] bg-[#ffc96d] text-[#111]">
+                <Trophy className="h-6 w-6" />
+              </div>
+              <p className="mt-5 text-[11px] font-black uppercase tracking-[0.16em] text-[#ffc96d]">
+                A LITTLE EXTRA TO AIM FOR
+              </p>
+              <h2 className="font-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                Finish among the top 3 performers. Win exciting rewards.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-white/75">
+                At the end of the SDE program, the top three performers will receive exciting rewards. Keep learning, contributing and building with your cohort.
+              </p>
+            </SpotlightCard>
+          </Reveal>
         </div>
       </section>
 
       {/* 9. The Way You Learn (bg-[var(--bg-peach)]) */}
       <section className="bg-[var(--bg-peach)] py-20 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="text-xs font-black uppercase tracking-[0.17em] text-[#ff5a5f]">
               THE WAY YOU LEARN
             </p>
@@ -88,16 +93,18 @@ export function RewardsAndMethod() {
               No long monologues. Learn a concept, watch a short demonstration, attempt a problem and use the idea in your cohort sprint.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111] bg-white px-4 py-2 text-xs font-bold text-[#111] shadow-[0_3px_0_#111]">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e] animate-pulse" />
               Human mentor · live classroom · individual doubt-solving
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Column: Single White Neo-Brutalist Card with 4 stacked rows */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7">
             <div className="nb-card rounded-3xl bg-white p-6 sm:p-8 divide-y-2 divide-dashed divide-[#111]/12">
               {methodSteps.map((s) => (
-                <div key={s.num} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+                <div
+                  key={s.num}
+                  className="flex items-start gap-4 py-4 first:pt-0 last:pb-0 transition-transform duration-200 hover:translate-x-1"
+                >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#111] bg-[#f7e2d4] font-display text-xs font-black text-[#111]">
                     {s.num}
                   </div>
@@ -108,15 +115,14 @@ export function RewardsAndMethod() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 10. Certificate Showcase (Full-bleed Dark Charcoal #141413 Band) */}
       <section className="bg-[#141413] py-20 px-4 sm:px-6 text-white">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <p className="text-xs font-black uppercase tracking-[0.17em] text-[#ffc96d]">
               WHAT YOU TAKE WITH YOU
             </p>
@@ -141,20 +147,23 @@ export function RewardsAndMethod() {
             <p className="mt-6 text-xs text-white/50">
               Certificates are awarded upon completing all required sprints and final project review.
             </p>
-          </div>
+          </Reveal>
 
-          {/* Right Column: Tilted Certificate Preview */}
-          <div className="lg:col-span-6 relative pt-4">
-            <div className="relative mx-auto max-w-md rotate-[-1.5deg] transition-transform duration-300 hover:rotate-0">
+          <Reveal delay={0.12} className="lg:col-span-6 relative pt-4">
+            <motion.div
+              whileHover={{ rotate: 0, y: -4 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+              className="relative mx-auto max-w-md rotate-[-1.5deg]"
+            >
               <span className="absolute -top-3.5 left-4 z-20 rounded-full border-2 border-[#111] bg-[#ffc96d] px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-[#111] shadow-[0_3px_0_#111]">
                 CERTIFICATE PREVIEW
               </span>
               <CertificateCardIllustration />
-            </div>
+            </motion.div>
             <p className="mt-5 text-center text-xs text-white/55">
               Illustrative certificate preview. The learner name and completion details are personalized when awarded.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
